@@ -1,4 +1,4 @@
-// 1. 定义商品数据（模拟数据库）
+// 1. Define the product data (simulated database)
 const flowers = [
   { id: 1, name: "Pink Rose Bouquet", price: 19.99, description: "Romantic choice for anniversaries", image: "assets/images/rose.jpg" },
   { id: 2, name: "Purple Daisy Bouquet", price: 12.99, description: "Fresh and versatile for any occasion", image: "assets/images/daisy.jpg" },
@@ -6,7 +6,7 @@ const flowers = [
   { id: 4, name: "White Lily Bouquet", price: 17.99, description: "Elegant for formal events", image: "assets/images/lily.jpg" }
 ];
 
-// 2. 渲染商品列表
+// 2. Render the list of products
 function renderProducts(products = flowers) {
   const productList = document.getElementById("product-list");
   productList.innerHTML = "";
@@ -37,23 +37,23 @@ function renderProducts(products = flowers) {
     `;
   });
 
-  // 绑定"加入购物车"事件
+  // Bind the "Add to Cart" event
   document.querySelectorAll(".add-to-cart").forEach(btn => {
     btn.addEventListener("click", addToCart);
   });
 }
 
-// 3. 搜索功能（核心）
+// 3. Search Function (Core)
 function handleSearch() {
   const keyword = document.getElementById("search-input").value.trim().toLowerCase();
   const filteredFlowers = flowers.filter(flower => 
-    flower.name.toLowerCase().includes(keyword) ||  // 匹配商品名
-    flower.description.toLowerCase().includes(keyword)  // 匹配描述
+    flower.name.toLowerCase().includes(keyword) ||  // Match product name
+    flower.description.toLowerCase().includes(keyword)  // Match Description
   );
-  renderProducts(filteredFlowers);  // 渲染过滤后的商品
+  renderProducts(filteredFlowers);  // Rendered filtered products
 }
 
-// 4. 加入购物车功能（复用之前的逻辑）
+// 4. Add to Cart Function (Reusing the previous logic)
 function addToCart(e) {
   const flower = {
     id: parseInt(e.target.dataset.id),
@@ -75,12 +75,10 @@ function addToCart(e) {
   alert(`${flower.name} added to cart!`);
 }
 
-// 5. 页面加载时初始化
+// 5. Initialization upon page loading
 document.addEventListener("DOMContentLoaded", () => {
-  renderProducts();  // 初始渲染所有商品
-  // 绑定搜索按钮点击事件
+  renderProducts();    
   document.getElementById("search-btn").addEventListener("click", handleSearch);
-  // 支持回车键触发搜索
   document.getElementById("search-input").addEventListener("keypress", (e) => {
     if (e.key === "Enter") handleSearch();
   });
