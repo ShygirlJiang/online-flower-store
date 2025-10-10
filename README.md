@@ -21,15 +21,20 @@ A static web application for flower retail, developed as part of the ISYS3001 co
 ## File Structureonline-flower-store/
 ├── css/
 │   └── style.css          # Global styles and responsive layouts
+
 ├── js/
 │   ├── script.js          # Core logic (product rendering, search, cart)
 │   └── orders.js          # Order page functionality
+
 ├── pages/
 │   └── orders.html        # Order history page
 ├── index.html             # Homepage with product list and search bar
+
 ├── cart.html              # Shopping cart page
+
 ├── README.md              # Project documentation
 └── .gitignore             # Ignored files (node_modules, IDE configs)
+
 ## Configuration Management Practices
 - **Branch Strategy**: 
   - `main`: Production-ready code (deployed to GitHub Pages)
