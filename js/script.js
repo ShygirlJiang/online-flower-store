@@ -6,12 +6,13 @@ const flowers = [
   { id: 4, name: "Lily Bouquet", price: 17.99, description: "Elegant and fragrant, ideal for formal events.", image: "assets/images/lily.jpg" }
 ];
 
+
 // Function to render products
 function renderProducts(productsToRender = flowers) {
   const productListEl = document.getElementById("product-list");
 
   if (productsToRender.length === 0) {
-    productListEl.innerHTML = `<div class="col-12 text-center text-muted">No products found. Try a different search.</div>`;
+    productListEl.innerHTML = `<div class="col-12 text-center text-muted">No matching products found. Try another keyword.</div>`;
     return;
   }
 
@@ -46,6 +47,18 @@ function renderProducts(productsToRender = flowers) {
   });
 }
 
+
+// Search Function (Core)
+function handleSearch() {
+  const keyword = document.getElementById("search-input").value.trim().toLowerCase();
+  const filteredFlowers = flowers.filter(flower => 
+    flower.name.toLowerCase().includes(keyword) ||  // Match product name
+    flower.description.toLowerCase().includes(keyword)  // Match description
+  );
+  renderProducts(filteredFlowers);  // Render filtered products
+}
+
+
 // Add to Cart function
 function addToCart(e) {
   const flowerData = {
@@ -69,15 +82,14 @@ function addToCart(e) {
   alert(`${flowerData.name} added to cart!`);
 }
 
-// Search functionality
-document.getElementById("search-btn").addEventListener("click", function() {
-  const keyword = document.getElementById("search-input").value.trim().toLowerCase();
-  const filteredFlowers = flowers.filter(flower => 
-    flower.name.toLowerCase().includes(keyword) || 
-    flower.description.toLowerCase().includes(keyword)
-  );
-  renderProducts(filteredFlowers);
-});
 
-// Initialize products on page load
-document.addEventListener("DOMContentLoaded", renderProducts);
+// Initialize products on page load & bind search events
+document.addEventListener("DOMContentLoaded", () => {
+  renderProducts();    
+  // Bind search button click event
+  document.getElementById("search-btn").addEventListener("click", handleSearch);
+  // Allow Enter key to trigger search
+  document.getElementById("search-input").addEventListener("keypress", (e) => {
+    if (e.key === "Enter") handleSearch();
+  });
+});
