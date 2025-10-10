@@ -2,7 +2,7 @@
 const flowers = [
   { id: 1, name: "Pink Rose Bouquet", price: 19.99, description: "A romantic choice for confessions or anniversaries.", image: "../rose.png" },
   { id: 2, name: "Purple Daisy Bouquet", price: 12.99, description: "Fresh and versatile for any occasion.", image: "../daisy.png" },
-  { id: 3, name: "Sunflower Bouquet", price: 15.99, description: "Bright and cheerful, perfect for gifting.", image: ../sunflower.png" },
+  { id: 3, name: "Sunflower Bouquet", price: 15.99, description: "Bright and cheerful, perfect for gifting.", image: "../sunflower.png" },
   { id: 4, name: "Lily Bouquet", price: 17.99, description: "Elegant and fragrant, ideal for formal events.", image: "../lily.png" }
 ];
 
