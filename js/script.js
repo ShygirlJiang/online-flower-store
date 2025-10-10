@@ -1,4 +1,4 @@
-// Define flower data (simulate database)
+// 1. 定义商品数据（模拟数据库）
 const flowers = [
   { id: 1, name: "Pink Rose Bouquet", price: 19.99, description: "Romantic choice for anniversaries", image: "assets/images/rose.jpg" },
   { id: 2, name: "Purple Daisy Bouquet", price: 12.99, description: "Fresh and versatile for any occasion", image: "assets/images/daisy.jpg" },
@@ -6,13 +6,13 @@ const flowers = [
   { id: 4, name: "White Lily Bouquet", price: 17.99, description: "Elegant for formal events", image: "assets/images/lily.jpg" }
 ];
 
-// Render products to page
+// 2. 渲染商品列表
 function renderProducts(products = flowers) {
   const productList = document.getElementById("product-list");
   productList.innerHTML = "";
 
   if (products.length === 0) {
-    productList.innerHTML = `<div class="col-12 text-center text-muted">No matching products found.</div>`;
+    productList.innerHTML = `<div class="col-12 text-center text-muted">No matching products found. Try another keyword.</div>`;
     return;
   }
 
@@ -37,27 +37,23 @@ function renderProducts(products = flowers) {
     `;
   });
 
-  // Re-bind "Add to Cart" events after rendering
+  // 绑定"加入购物车"事件
   document.querySelectorAll(".add-to-cart").forEach(btn => {
     btn.addEventListener("click", addToCart);
   });
 }
 
-// Search functionality
+// 3. 搜索功能（核心）
 function handleSearch() {
-  const searchInput = document.getElementById("search-input");
-  const keyword = searchInput.value.trim().toLowerCase();
-  
-  // Filter flowers by name or description
+  const keyword = document.getElementById("search-input").value.trim().toLowerCase();
   const filteredFlowers = flowers.filter(flower => 
-    flower.name.toLowerCase().includes(keyword) || 
-    flower.description.toLowerCase().includes(keyword)
+    flower.name.toLowerCase().includes(keyword) ||  // 匹配商品名
+    flower.description.toLowerCase().includes(keyword)  // 匹配描述
   );
-  
-  renderProducts(filteredFlowers);
+  renderProducts(filteredFlowers);  // 渲染过滤后的商品
 }
 
-// Add to Cart function (reused from cart logic)
+// 4. 加入购物车功能（复用之前的逻辑）
 function addToCart(e) {
   const flower = {
     id: parseInt(e.target.dataset.id),
@@ -79,12 +75,12 @@ function addToCart(e) {
   alert(`${flower.name} added to cart!`);
 }
 
-// Initialize on page load
+// 5. 页面加载时初始化
 document.addEventListener("DOMContentLoaded", () => {
-  renderProducts();
-  // Bind search button click event
+  renderProducts();  // 初始渲染所有商品
+  // 绑定搜索按钮点击事件
   document.getElementById("search-btn").addEventListener("click", handleSearch);
-  // Optional: Allow Enter key to trigger search
+  // 支持回车键触发搜索
   document.getElementById("search-input").addEventListener("keypress", (e) => {
     if (e.key === "Enter") handleSearch();
   });
