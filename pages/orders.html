@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online Flower Store - My Orders</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <!-- Navigation Bar (consistent with other pages) -->
+  <nav class="navbar navbar-expand-lg bg-light">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="../index.html">Online Flower Store</a>
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="cart.html">Shopping Cart</a></li>
+          <li class="nav-item"><a class="nav-link active" href="orders.html">My Orders</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Orders Content Area -->
+  <div class="container mt-5">
+    <h2>My Orders</h2>
+    <div id="order-history">
+      <!-- Mock Order 1 -->
+      <div class="card mb-3">
+        <div class="card-header bg-primary text-white">
+          Order #ORD-20251010
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Order Date: Oct 10, 2025</h5>
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pink Rose Bouquet</td>
+                <td>1</td>
+                <td>$19.99</td>
+              </tr>
+              <tr>
+                <td>Sunflower Bouquet</td>
+                <td>2</td>
+                <td>$15.99</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2" class="text-end"><strong>Total:</strong></td>
+                <td>$51.97</td>
+              </tr>
+            </tfoot>
+          </table>
+          <p class="card-text"><small class="text-muted">Status: Delivered</small></p>
+        </div>
+      </div>
+
+      <!-- Mock Order 2 -->
+      <div class="card mb-3">
+        <div class="card-header bg-primary text-white">
+          Order #ORD-20251005
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Order Date: Oct 05, 2025</h5>
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Lily Bouquet</td>
+                <td>1</td>
+                <td>$17.99</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2" class="text-end"><strong>Total:</strong></td>
+                <td>$17.99</td>
+              </tr>
+            </tfoot>
+          </table>
+          <p class="card-text"><small class="text-muted">Status: Completed</small></p>
+        </div>
+      </div>
+
+      <!-- Empty State (hidden by default, shown if no orders) -->
+      <p class="text-muted" id="empty-orders" style="display: none;">
+        No order history yet. <a href="../index.html">Place an order</a> to start!
+      </p>
+    </div>
+  </div>
+
+  <script src="../js/orders.js"></script>
+</body>
+</html>
