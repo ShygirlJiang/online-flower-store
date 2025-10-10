@@ -1,9 +1,9 @@
 // Define flower data (simulate database)
 const flowers = [
-  { id: 1, name: "Pink Rose Bouquet", price: 19.99, description: "A romantic choice for confessions or anniversaries.", image: "online-flower-store/rose.jpg" },
-  { id: 2, name: "Purple Daisy Bouquet", price: 12.99, description: "Fresh and versatile for any occasion.", image: "online-flower-store/daisy.jpg" },
-  { id: 3, name: "Sunflower Bouquet", price: 15.99, description: "Bright and cheerful, perfect for gifting.", image: "online-flower-store/sunflower.jpg" },
-  { id: 4, name: "Lily Bouquet", price: 17.99, description: "Elegant and fragrant, ideal for formal events.", image: "online-flower-store/lily.jpg" }
+  { id: 1, name: "Pink Rose Bouquet", price: 19.99, description: "A romantic choice for confessions or anniversaries.", image: "online-flower-store/rose.png" },
+  { id: 2, name: "Purple Daisy Bouquet", price: 12.99, description: "Fresh and versatile for any occasion.", image: "online-flower-store/daisy.png" },
+  { id: 3, name: "Sunflower Bouquet", price: 15.99, description: "Bright and cheerful, perfect for gifting.", image: "online-flower-store/sunflower.png" },
+  { id: 4, name: "Lily Bouquet", price: 17.99, description: "Elegant and fragrant, ideal for formal events.", image: "online-flower-store/lily.png" }
 ];
 
 
